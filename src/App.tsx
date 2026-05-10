@@ -3,13 +3,14 @@ import GameBoard from './components/GameBoard';
 import PacMan from './components/PacMan';
 import Ghost from './components/Ghost';
 import ScoreBoard from './components/ScoreBoard';
+import CameraControls from './components/CameraControls';
 import { useGameLoop } from './hooks/useGameLoop';
 import type { Difficulty } from './hooks/useGameLoop';
 import { CLASSIC_MAP } from './utils/maps';
 import './styles/game.css';
 
-function GameContent({ difficulty, onBack }: { difficulty: Difficulty; onBack: () => void }) {
-  const { map, pacman, ghosts, direction, score, gameOver, isFrightened, dotsRemaining } = useGameLoop(CLASSIC_MAP, difficulty);
+function GameContent({ difficulty, isCameraMode, onBack }: { difficulty: Difficulty; isCameraMode: boolean; onBack: () => void }) {
+  const { map, pacman, ghosts, direction, score, gameOver, isFrightened, dotsRemaining, setNextDirection } = useGameLoop(CLASSIC_MAP, difficulty);
 
   return (
     <>
@@ -46,7 +47,16 @@ function GameContent({ difficulty, onBack }: { difficulty: Difficulty; onBack: (
             </div>
           )}
         </div>
-        <ScoreBoard currentScore={score} />
+        <div className="side-panel">
+          <ScoreBoard currentScore={score} />
+          {isCameraMode && (
+            <div className="camera-section">
+              <h3>Camera Control</h3>
+              <CameraControls onDirectionChange={setNextDirection} />
+              <p className="hint">Point your index finger and move it!</p>
+            </div>
+          )}
+        </div>
       </div>
     </>
   );
@@ -54,6 +64,7 @@ function GameContent({ difficulty, onBack }: { difficulty: Difficulty; onBack: (
 
 function App() {
   const [difficulty, setDifficulty] = useState<Difficulty | null>(null);
+  const [isCameraMode, setIsCameraMode] = useState(false);
 
   return (
     <div className="game-container">
@@ -66,12 +77,25 @@ function App() {
             <button onClick={() => setDifficulty('MEDIUM')}>MEDIUM</button>
             <button onClick={() => setDifficulty('HARD')}>HARD</button>
           </div>
+          
+          <div className="mode-toggle">
+            <label>
+              <input 
+                type="checkbox" 
+                checked={isCameraMode} 
+                onChange={(e) => setIsCameraMode(e.target.checked)} 
+              />
+              Use Camera Control (Experimental)
+            </label>
+          </div>
+
           <div className="controls-hint">
             <p>Arrows or WASD to move</p>
+            {isCameraMode && <p>Camera mode enabled: Use your finger!</p>}
           </div>
         </div>
       ) : (
-        <GameContent difficulty={difficulty} onBack={() => setDifficulty(null)} />
+        <GameContent difficulty={difficulty} isCameraMode={isCameraMode} onBack={() => setDifficulty(null)} />
       )}
       
       <div className="game-footer">

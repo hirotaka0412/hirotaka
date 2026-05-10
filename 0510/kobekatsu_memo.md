@@ -23,3 +23,9 @@
 * パワーエサ: 大きなドットを食べるとゴーストが青くなり、一定時間こちらから倒せる（食べる）ようになります。
 
   ゲームを終了したい場合は、ターミナルで q キーを押すか、Ctrl + C を押してサーバーを停止してください。
+
+git init
+   2     git add .
+   3     git commit -m "Initial Pac-Man commit"
+   4     git remote add origin [https://github.com/hirotaka0412/hirotaka.git]
+   5     git push -u origin main

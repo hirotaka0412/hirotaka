@@ -156,5 +156,5 @@ export const useGameLoop = (initialMap: MapLayout, difficulty: Difficulty) => {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
-  return { map, pacman, ghosts, direction, score, gameOver, isFrightened, dotsRemaining };
+  return { map, pacman, ghosts, direction, score, gameOver, isFrightened, dotsRemaining, setNextDirection };
 };
