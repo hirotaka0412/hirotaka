@@ -65,6 +65,7 @@ export default function CameraControls({ onDirectionChange }: CameraControlsProp
       const startTimeMs = performance.now();
       const results = landmarker.detectForVideo(videoRef.current, startTimeMs);
 
+      if (!canvasRef.current) return;
       ctx.clearRect(0, 0, canvasRef.current.width, canvasRef.current.height);
 
       if (results.landmarks && results.landmarks.length > 0) {
@@ -91,7 +92,6 @@ export default function CameraControls({ onDirectionChange }: CameraControlsProp
 
           // 閾値: 移動量が一定以上、かつ角度が一致
           const MOVE_THRESHOLD = 0.02; 
-          const ANGLE_TOLERANCE = 45;
 
           if (moveDist > MOVE_THRESHOLD && startTimeMs - lastTimeRef.current > 100) {
             let detectedDir: Direction = 'NONE';
